@@ -1,3 +1,5 @@
+import { MEDIA_ASSETS } from '@/config/media';
+
 export interface NavItem {
   label: string;
   to: string;
@@ -49,7 +51,7 @@ export const BRAND_CONFIG: BrandConfig = {
   businessModel: 'Retail & Wholesale',
   currencySymbol: '₹',
   currencyCode: 'INR',
-  logoPath: '/assets/logo-mark.svg',
+  logoPath: MEDIA_ASSETS.brand.logoMark,
   logoAlt: 'Madhuri Garments Emblem',
   freeShippingThresholdInr: 1999,
   wholesaleMinOrderUnits: 30,

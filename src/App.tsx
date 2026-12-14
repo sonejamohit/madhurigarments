@@ -11,7 +11,7 @@ import { WholesalePage } from '@/pages/WholesalePage';
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <CartProvider>
         <Layout>
           <Routes>
