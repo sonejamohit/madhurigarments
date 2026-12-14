@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ProgressiveImage } from '@/components/ProgressiveImage';
 import type { Product } from '@/types/store';
 import { formatPriceInr } from '@/utils/format';
 
@@ -11,22 +12,21 @@ interface ProductCardProps {
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col"
     >
       <Link
         to={`/product/${product.slug}`}
-        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
+        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal active:scale-[0.99] transition-transform duration-200"
       >
         <div className="relative aspect-[3/4] overflow-hidden bg-stone/35">
-          <img
+          <ProgressiveImage
             src={product.images[0]}
             alt={product.imageAlt}
-            loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
 
           {product.badge && (
@@ -35,7 +35,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             </span>
           )}
 
-          <div className="absolute inset-x-0 bottom-0 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 p-3">
+          <div className="hidden sm:block absolute inset-x-0 bottom-0 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 p-3">
             <span className="block w-full bg-ivory/95 py-2.5 text-center text-[11px] uppercase tracking-[0.18em] text-charcoal font-medium">
               View Piece · {product.availableSizes.join(' / ')}
             </span>

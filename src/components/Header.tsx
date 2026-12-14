@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Navigation } from '@/components/Navigation';
 import { BRAND_CONFIG } from '@/config/brand';
 import { useCart } from '@/hooks/useCart';
+import { catalogService } from '@/services/catalogService';
 
 export function Header() {
   const { totalItems, openBag } = useCart();
@@ -15,6 +16,7 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
+  const categories = catalogService.getCategories();
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 16);
@@ -38,18 +40,18 @@ export function Header() {
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 border-b ${
         isScrolled
-          ? 'bg-ivory/95 backdrop-blur-md border-stone'
+          ? 'bg-ivory/95 backdrop-blur-md border-stone shadow-xs'
           : 'bg-ivory/90 backdrop-blur-sm border-stone/70'
       }`}
     >
       {/* Subtle Top Announcement */}
-      <div className="bg-charcoal text-ivory text-[10px] sm:text-[11px] uppercase tracking-[0.22em] py-2 px-4 text-center">
+      <div className="bg-charcoal text-ivory text-[10px] sm:text-[11px] uppercase tracking-[0.2em] py-2 px-4 text-center">
         {BRAND_CONFIG.name} · Indore, India · {BRAND_CONFIG.tagline}
       </div>
 
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-16 sm:h-18 max-w-7xl items-center justify-between px-4 sm:px-8 lg:px-12">
         {/* Left: Mobile Menu Button + Logo */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -66,7 +68,7 @@ export function Header() {
         <Navigation orientation="horizontal" />
 
         {/* Right: Search & Shopping Bag */}
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-5">
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
@@ -83,7 +85,7 @@ export function Header() {
           <button
             type="button"
             onClick={openBag}
-            className="relative inline-flex items-center gap-2 p-2 -mr-2 text-charcoal hover:text-olive transition-colors cursor-pointer"
+            className="relative inline-flex items-center gap-2 p-2 -mr-1 sm:-mr-2 text-charcoal hover:text-olive transition-colors cursor-pointer"
             aria-label={`Shopping bag (${totalItems} items)`}
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
@@ -109,14 +111,14 @@ export function Header() {
           >
             <form
               onSubmit={handleSearchSubmit}
-              className="mx-auto flex max-w-3xl items-center gap-3 px-5 py-4 sm:px-8"
+              className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3.5 sm:px-8"
             >
               <Search className="h-4 w-4 text-olive shrink-0" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search hoodies, joggers, heavyweight tees, track jackets..."
+                placeholder="Search hoodies, joggers, heavyweight tees..."
                 autoFocus
                 className="w-full bg-transparent text-sm text-charcoal placeholder:text-olive/70 focus:outline-none"
               />
@@ -139,14 +141,14 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Enhanced Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-stone bg-ivory lg:hidden"
           >
             <div className="px-6 py-6 space-y-6">
@@ -154,8 +156,35 @@ export function Header() {
                 orientation="vertical"
                 onNavigate={() => setMobileMenuOpen(false)}
               />
-              <div className="pt-2 flex items-center justify-between text-xs text-olive">
-                <span>{BRAND_CONFIG.locationLabel}</span>
+
+              {/* Mobile Quick Category Links */}
+              <div className="space-y-3">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-olive">
+                  Shop by Silhouette
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      to={`/shop?category=${cat.slug}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between border border-stone bg-white/75 px-3 py-2.5 text-xs text-charcoal hover:border-charcoal transition-colors"
+                    >
+                      <span className="truncate">{cat.name}</span>
+                      <ArrowRight className="h-3 w-3 text-olive shrink-0" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-stone/70 flex items-center justify-between text-xs text-olive">
+                <Link
+                  to="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="underline text-charcoal"
+                >
+                  Contact Indore Studio
+                </Link>
                 <span>{BRAND_CONFIG.businessModel}</span>
               </div>
             </div>

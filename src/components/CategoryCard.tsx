@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ProgressiveImage } from '@/components/ProgressiveImage';
 import type { Category } from '@/types/store';
 
 interface CategoryCardProps {
@@ -11,25 +12,24 @@ interface CategoryCardProps {
 export function CategoryCard({ category, index = 0 }: CategoryCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="group"
     >
       <Link
         to={`/shop?category=${category.slug}`}
-        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
+        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal active:scale-[0.99] transition-transform duration-200"
       >
         <div className="relative aspect-[3/4] overflow-hidden bg-stone/40">
-          <img
+          <ProgressiveImage
             src={category.image}
             alt={category.imageAlt}
-            loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-charcoal/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90"
+            className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-95"
             aria-hidden="true"
           />
 
