@@ -25,8 +25,10 @@ export function BrandLogo({
         src={BRAND_CONFIG.logoPath}
         alt={BRAND_CONFIG.logoAlt}
         className={cn(
-          'h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-[1.03]',
-          isLight && 'ring-1 ring-ivory/25'
+          'object-cover rounded-full transition-transform duration-300 group-hover:scale-[1.04]',
+          isLight
+            ? 'h-13 w-13 ring-1 ring-stone/25'
+            : 'h-10 w-10 sm:h-11 sm:w-11 ring-1 ring-charcoal/15 shadow-xs'
         )}
       />
       <div className="flex flex-col leading-none">
@@ -41,11 +43,11 @@ export function BrandLogo({
         {showLocation && (
           <span
             className={cn(
-              'mt-1 text-[10px] uppercase tracking-[0.22em]',
+              'mt-1 text-[10px] uppercase tracking-[0.2em]',
               isLight ? 'text-stone/75' : 'text-olive'
             )}
           >
-            Indore · Est. Contemporary Athleisure
+            {BRAND_CONFIG.tagline}
           </span>
         )}
       </div>

@@ -8,7 +8,7 @@ const assetUrl = (relativePath: string): string =>
  */
 export const MEDIA_ASSETS = {
   brand: {
-    logoMark: assetUrl('assets/logo-mark.svg'),
+    logoMark: assetUrl('assets/brand-logo.webp'),
   },
   editorial: {
     hero: assetUrl('assets/hero-editorial.webp'),
